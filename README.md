@@ -112,11 +112,11 @@ App configuration is stored at `{userData}/config.json`:
     "password": "pass"
   },
   "alwaysOnTop": false,
-  "listenerToken": "uuid-v4-token-here"
+  "listenerToken": "obp_YOUR_TOKEN"
 }
 ```
 
-**Security Note**: The listener token is stored ONLY in config.json, never in test set files.
+**Security Note**: The access token is stored ONLY in config.json, never in test set files.
 
 ## Test Set Files (.obset.json)
 

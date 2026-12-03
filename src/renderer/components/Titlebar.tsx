@@ -14,21 +14,21 @@ export function Titlebar() {
       <div className="flex gap-1 -webkit-app-region-no-drag">
         <button
           onClick={handleMinimize}
-          className="w-6 h-6 flex items-center justify-center hover:bg-white/20 text-white rounded transition"
+          className="w-6 h-6 flex items-center justify-center hover:bg-white/20 text-white rounded-[0.25rem] transition"
           title="Minimize"
         >
           −
         </button>
         <button
           onClick={handleMaximize}
-          className="w-6 h-6 flex items-center justify-center hover:bg-white/20 text-white rounded transition"
+          className="w-6 h-6 flex items-center justify-center hover:bg-white/20 text-white rounded-[0.25rem] transition"
           title="Maximize"
         >
           □
         </button>
         <button
           onClick={handleClose}
-          className="w-6 h-6 flex items-center justify-center hover:bg-red-600 text-white rounded transition"
+          className="w-6 h-6 flex items-center justify-center hover:bg-red-600 text-white rounded-[0.25rem] transition"
           title="Close"
         >
           ×

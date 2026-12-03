@@ -103,7 +103,7 @@ function SuiteNode({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`px-2 py-1 rounded cursor-pointer hover:bg-accent ${isSelected ? 'bg-accent' : ''} ${isDragOver ? 'bg-blue-100 dark:bg-blue-900' : ''}`}
+        className={`px-2 py-1 rounded-[0.25rem] cursor-pointer hover:bg-accent ${isSelected ? 'bg-accent' : ''} ${isDragOver ? 'bg-blue-100 dark:bg-blue-900' : ''}`}
         onClick={() => onSelect({ suiteIds: path })}
       >
         📁 {suite.name}
@@ -238,7 +238,7 @@ function TestNode({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`px-2 py-1 rounded cursor-grab active:cursor-grabbing hover:bg-accent ${isSelected ? 'bg-accent' : ''} ${iconClass} flex items-center gap-2`}
+        className={`px-2 py-1 rounded-[0.25rem] cursor-grab active:cursor-grabbing hover:bg-accent ${isSelected ? 'bg-accent' : ''} ${iconClass} flex items-center gap-2`}
         onClick={() => onSelect({ suiteIds: path, testId: test.id })}
       >
         {icon} {test.name}
@@ -392,7 +392,7 @@ function StepNode({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`px-2 py-1 rounded cursor-grab active:cursor-grabbing hover:bg-accent ${isSelected ? 'bg-accent' : ''} ${iconClass}`}
+        className={`px-2 py-1 rounded-[0.25rem] cursor-grab active:cursor-grabbing hover:bg-accent ${isSelected ? 'bg-accent' : ''} ${iconClass}`}
         onClick={() => onSelect({ suiteIds: path, testId, stepPath })}
       >
         {icon} {step.name}

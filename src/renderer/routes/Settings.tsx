@@ -92,12 +92,12 @@ export function Settings() {
         </div>
 
         <div>
-          <Label htmlFor="listenerToken">Listener Token (UUID)</Label>
+          <Label htmlFor="listenerToken">Access Token</Label>
           <Input
             id="listenerToken"
             value={formData.listenerToken}
             onChange={(e) => setFormData({ ...formData, listenerToken: e.target.value })}
-            placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            placeholder="obp_..."
           />
         </div>
 

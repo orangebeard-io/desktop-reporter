@@ -1,4 +1,5 @@
 import { ipcMain, dialog, clipboard, desktopCapturer, app, session } from 'electron';
+import { readImageFromClipboard } from './clipboard-image';
 import fs from 'fs/promises';
 import { z } from 'zod';
 import { AppConfigSchema } from '../domain/models';
@@ -37,7 +38,7 @@ export function registerIPCHandlers() {
     if (!result.success) {
       const listenerIssue = result.error.issues.find((i) => i.path?.includes('listenerToken'));
       if (listenerIssue) {
-        throw new Error('Invalid Listener Token. Please enter a valid UUID.');
+        throw new Error('Invalid access token. A token cannot contain spaces.');
       }
       throw new Error(result.error.message);
     }
@@ -110,13 +111,7 @@ export function registerIPCHandlers() {
   });
 
   // Clipboard handlers
-  ipcMain.handle('clipboard:read-image', () => {
-    const image = clipboard.readImage();
-    if (image.isEmpty()) return null;
-    const pngBuffer = image.toPNG();
-    // Convert Buffer to Uint8Array for IPC transfer
-    return new Uint8Array(pngBuffer);
-  });
+  ipcMain.handle('clipboard:read-image', () => readImageFromClipboard(clipboard));
 
   // Screenshot handler
   ipcMain.handle('screenshot:get-sources', async () => {

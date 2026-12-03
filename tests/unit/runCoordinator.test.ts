@@ -26,6 +26,7 @@ describe('RunCoordinator', () => {
 
     // Mock store
     mockStore = {
+      execution: { tests: {}, steps: {} } as AppStore['execution'],
       startRun: vi.fn(),
       markTestReported: vi.fn(),
       setTestStatus: vi.fn(),
@@ -69,7 +70,7 @@ describe('RunCoordinator', () => {
   });
 
   it('should create run on first status', async () => {
-    const coordinator = new RunCoordinator(mockClient, mockStore as AppStore, testSet);
+    const coordinator = new RunCoordinator(mockClient, () => mockStore as AppStore, testSet);
 
     await coordinator.markTestStatus(['suite-1'], 'test-1', 'Test 1', 'PASSED');
 
@@ -78,7 +79,7 @@ describe('RunCoordinator', () => {
   });
 
   it('should only create run once', async () => {
-    const coordinator = new RunCoordinator(mockClient, mockStore as AppStore, testSet);
+    const coordinator = new RunCoordinator(mockClient, () => mockStore as AppStore, testSet);
 
     await coordinator.markTestStatus(['suite-1'], 'test-1', 'Test 1', 'PASSED');
     await coordinator.markTestStatus(['suite-1'], 'test-2', 'Test 2', 'FAILED');
@@ -87,7 +88,7 @@ describe('RunCoordinator', () => {
   });
 
   it('should ensure suite path before starting test', async () => {
-    const coordinator = new RunCoordinator(mockClient, mockStore as AppStore, testSet);
+    const coordinator = new RunCoordinator(mockClient, () => mockStore as AppStore, testSet);
 
     await coordinator.markTestStatus(['suite-1'], 'test-1', 'Test 1', 'PASSED');
 
@@ -96,7 +97,7 @@ describe('RunCoordinator', () => {
   });
 
   it('should start test before marking step', async () => {
-    const coordinator = new RunCoordinator(mockClient, mockStore as AppStore, testSet);
+    const coordinator = new RunCoordinator(mockClient, () => mockStore as AppStore, testSet);
 
     await coordinator.markStepStatus(['suite-1'], 'test-1', 'Test 1', ['step-1'], 'Step 1', 'PASSED');
 
@@ -132,7 +133,7 @@ describe('RunCoordinator', () => {
       },
     };
 
-    const coordinator = new RunCoordinator(mockClient, mockStore as AppStore, nestedTestSet);
+    const coordinator = new RunCoordinator(mockClient, () => mockStore as AppStore, nestedTestSet);
 
     await coordinator.markStepStatus(['suite-1'], 'test-1', 'Test 1', ['step-1', 'step-1-1'], 'Nested Step 1.1', 'PASSED');
 
@@ -140,7 +141,7 @@ describe('RunCoordinator', () => {
   });
 
   it('should finish run and skip remaining tests', async () => {
-    const coordinator = new RunCoordinator(mockClient, mockStore as AppStore, testSet);
+    const coordinator = new RunCoordinator(mockClient, () => mockStore as AppStore, testSet);
 
     await coordinator.markTestStatus(['suite-1'], 'test-1', 'Test 1', 'PASSED');
     await coordinator.finishRun();
@@ -152,7 +153,7 @@ describe('RunCoordinator', () => {
   });
 
   it('should log notes when marking status', async () => {
-    const coordinator = new RunCoordinator(mockClient, mockStore as AppStore, testSet);
+    const coordinator = new RunCoordinator(mockClient, () => mockStore as AppStore, testSet);
 
     await coordinator.markTestStatus(['suite-1'], 'test-1', 'Test 1', 'FAILED', 'Test failed due to assertion error');
 
@@ -165,7 +166,7 @@ describe('RunCoordinator', () => {
   });
 
   it('should attach files to test', async () => {
-    const coordinator = new RunCoordinator(mockClient, mockStore as AppStore, testSet);
+    const coordinator = new RunCoordinator(mockClient, () => mockStore as AppStore, testSet);
 
     const fileContent = new ArrayBuffer(100);
     await coordinator.attachToTest(
