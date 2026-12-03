@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@config '../../../tailwind.config.ts';
 
 @layer base {
   :root {
@@ -53,6 +52,15 @@
   * {
     @apply border-border;
   }
+  /* Tailwind 4 changed these defaults; keep what the app looked like */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #9ca3af;
+  }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
@@ -70,7 +78,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-border rounded;
+  @apply bg-border rounded-[0.25rem];
 }
 
 ::-webkit-scrollbar-thumb:hover {

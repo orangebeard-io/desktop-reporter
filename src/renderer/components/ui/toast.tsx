@@ -80,7 +80,7 @@ export function Toaster({ children }: { children?: React.ReactNode }) {
             )}
           </RToast.Root>
         ))}
-        <RToast.Viewport className="fixed bottom-4 right-4 z-[9999] flex flex-col outline-none" />
+        <RToast.Viewport className="fixed bottom-4 right-4 z-[9999] flex flex-col outline-hidden" />
       </RToast.Provider>
     </ToastContext.Provider>
   );

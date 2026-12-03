@@ -70,7 +70,7 @@ export function Runner() {
       // Validate required fields before starting a run
       const missing: string[] = [];
       if (!config?.baseUrl?.trim()) missing.push('Base URL');
-      if (!config?.listenerToken?.trim()) missing.push('Listener Token');
+      if (!config?.listenerToken?.trim()) missing.push('Access Token');
       const meta = testSet.metadata;
       if (!meta.organization?.trim()) missing.push('Organization');
       if (!meta.project?.trim()) missing.push('Project');
@@ -172,7 +172,7 @@ export function Runner() {
 
     <div className="flex flex-col h-full">
       {/* Top toolbar */}
-      <div className="bg-card border-b px-4 py-2 flex items-center gap-2 flex-shrink-0 -webkit-app-region-no-drag">
+      <div className="bg-card border-b px-4 py-2 flex items-center gap-2 shrink-0 -webkit-app-region-no-drag">
         <Button size="sm" variant="outline" onClick={handleNew}>
           New
         </Button>
@@ -222,7 +222,7 @@ export function Runner() {
         ) : (
           <div className="flex h-full flex-col">
             {/* Test Set Info */}
-            <div className="border-b px-4 py-2 bg-muted/30 flex-shrink-0">
+            <div className="border-b px-4 py-2 bg-muted/30 shrink-0">
               <div className="grid grid-cols-4 gap-3 text-sm">
                 <div className="flex flex-col gap-1">
                   <span className="font-semibold text-xs">Organization</span>
@@ -230,7 +230,7 @@ export function Runner() {
                     type="text"
                     value={testSet.metadata.organization}
                     onChange={(e) => updateMetadata({ organization: e.target.value })}
-                    className="bg-transparent border border-input rounded px-2 py-1 text-foreground"
+                    className="bg-transparent border border-input rounded-[0.25rem] px-2 py-1 text-foreground"
                     placeholder="organization"
                   />
                 </div>
@@ -240,7 +240,7 @@ export function Runner() {
                     type="text"
                     value={testSet.metadata.project}
                     onChange={(e) => updateMetadata({ project: e.target.value })}
-                    className="bg-transparent border border-input rounded px-2 py-1 text-foreground"
+                    className="bg-transparent border border-input rounded-[0.25rem] px-2 py-1 text-foreground"
                     placeholder="project"
                   />
                 </div>
@@ -250,7 +250,7 @@ export function Runner() {
                     type="text"
                     value={testSet.metadata.testSetName}
                     onChange={(e) => updateMetadata({ testSetName: e.target.value })}
-                    className="bg-transparent border border-input rounded px-2 py-1 text-foreground"
+                    className="bg-transparent border border-input rounded-[0.25rem] px-2 py-1 text-foreground"
                     placeholder="test set name"
                   />
                 </div>
@@ -260,7 +260,7 @@ export function Runner() {
                     type="text"
                     value={testSet.metadata.description || ''}
                     onChange={(e) => updateMetadata({ description: e.target.value })}
-                    className="bg-transparent border border-input rounded px-2 py-1 text-foreground"
+                    className="bg-transparent border border-input rounded-[0.25rem] px-2 py-1 text-foreground"
                     placeholder="description (optional)"
                   />
                 </div>
@@ -269,7 +269,7 @@ export function Runner() {
             {/* Content */}
             <div id="content-container" className="flex flex-1 min-h-0">
               {/* Left: Tree */}
-              <div style={{ width: `${leftWidth}%` }} className="border-r p-3 overflow-auto flex-shrink-0">
+              <div style={{ width: `${leftWidth}%` }} className="border-r p-3 overflow-auto shrink-0">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-semibold">Test Set</h3>
                   <div className="flex items-center gap-2 text-xs">
@@ -288,7 +288,7 @@ export function Runner() {
               {/* Resize Handle */}
               <div
                 onMouseDown={handleMouseDown}
-                className="w-1 cursor-col-resize bg-border hover:bg-primary transition-colors flex-shrink-0"
+                className="w-1 cursor-col-resize bg-border hover:bg-primary transition-colors shrink-0"
               />
               {/* Right: Details */}
               <div className="flex-1 overflow-auto min-w-0">
@@ -299,7 +299,7 @@ export function Runner() {
         )}
       </div>
       {/* Bottom status */}
-      <div className="border-t px-4 py-2 bg-card flex-shrink-0 -webkit-app-region-no-drag">
+      <div className="border-t px-4 py-2 bg-card shrink-0 -webkit-app-region-no-drag">
         <RunStatus />
       </div>
     </div>

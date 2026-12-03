@@ -111,8 +111,9 @@ export const AppConfigSchema = z.object({
     .nullable()
     .optional(),
   alwaysOnTop: z.boolean().default(false),
-  // Allow saving incomplete config: token may be empty string until a run starts
-  listenerToken: z.union([z.string().uuid(), z.literal('')]).default(''),
+  // A personal access token (obp_...) or a listener token. May be empty until a run starts.
+  // The name is kept so that saved configurations stay valid.
+  listenerToken: z.string().trim().regex(/^\S*$/).default(''),
   theme: z.enum(['system', 'light', 'dark']).default('system'),
 });
 

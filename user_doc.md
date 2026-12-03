@@ -33,7 +33,7 @@ sudo apt install ./orangebeard-desktop-reporter_<version>_amd64.deb
 [placeholder: screenshot of Linux app running]
 
 ### 1.4 Run from source (all platforms)
-- Requirements: Node.js 18+, npm.
+- Requirements: Node.js 22.13+, npm.
 - Steps:
 ```bash
 git clone <your-repo-url>
@@ -47,7 +47,7 @@ npm run dev
 1. Open the app.
 2. Click Settings and fill at least:
    - Base URL
-   - Listener Token (UUID)
+   - Access Token: a personal access token with the `Listener` scope (`obp_...`). A listener token (UUID) still works, but is deprecated and stops working on 1 April 2027
 3. Create a new test set (or open an existing one).
 4. Fill test set metadata: Organization, Project, Test Set Name.
 5. Click Start Run to begin execution.
@@ -74,14 +74,14 @@ npm run dev
 
 ### 3.3 Settings
 - Base URL: Orangebeard endpoint (e.g., https://app.orangebeard.io).
-- Listener Token (UUID).
+- Access Token.
 - Proxy (optional): host and port.
 - Appearance: System/Light/Dark.
 - Always on top: keep the window above others.
 
 Notes:
-- You can save an incomplete configuration (e.g., empty Listener Token). This is convenient if you’re still collecting credentials.
-- However, to start a run the app requires Base URL, Listener Token, plus Organization, Project, and Test Set Name in your test set metadata.
+- You can save an incomplete configuration (e.g., empty Access Token). This is convenient if you’re still collecting credentials.
+- However, to start a run the app requires Base URL, Access Token, plus Organization, Project, and Test Set Name in your test set metadata.
 
 [placeholder: screenshot of Settings screen]
 
@@ -143,7 +143,7 @@ Context-aware editor for the selected suite/test/step:
 ### 5.1 Prerequisites to Start a Run
 - Settings:
   - Base URL
-  - Listener Token (UUID)
+  - Access Token
 - Test Set Metadata:
   - Organization
   - Project
@@ -206,7 +206,7 @@ Rules and behaviors:
 
 ## 7. Tips and Best Practices
 
-- Save configuration early; you can leave the Listener Token empty and add later.
+- Save configuration early; you can leave the Access Token empty and add later.
 - Use Notes for documentation you want to keep in the test set file.
 - Use Current Execution remarks for one-off observations that belong in the run log but shouldn’t alter the test set.
 - Prefer steps for granular reporting; attachments can be tied to steps for clarity.
@@ -214,11 +214,11 @@ Rules and behaviors:
 ## 8. Troubleshooting
 
 - Can’t start run:
-  - Ensure Base URL, Listener Token, Organization, Project, and Test Set Name are set.
+  - Ensure Base URL, Access Token, Organization, Project, and Test Set Name are set.
 - File attachments failing:
   - Verify the file is under 32 MB.
 - Nothing appears in Orangebeard:
-  - Confirm Listener Token is valid.
+  - Confirm Access Token is valid.
   - Check Proxy settings if your network requires one.
 - macOS won’t open the app:
   - Run the Gatekeeper bypass command (see 1.2).
