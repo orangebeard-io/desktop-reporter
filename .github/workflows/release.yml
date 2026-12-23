@@ -10,8 +10,17 @@ permissions:
   contents: write
 
 jobs:
+  # Nothing is versioned, built or released when a test fails.
+  test:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+      pull-requests: write # ci.yml asks for it; there is no comment on a release
+    secrets: inherit
+
   version-and-tag:
     name: Version and Tag
+    needs: test
     runs-on: ubuntu-latest
     outputs:
       new_version: ${{ steps.bump_version.outputs.new_version }}

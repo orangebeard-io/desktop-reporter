@@ -8,7 +8,7 @@ This project uses GitHub Actions for continuous integration and automated releas
 
 **Triggers:**
 - Pull requests to `master` or `main` branches
-- Pushes to `master` or `main` branches
+- The release workflow, before anything is versioned or released
 
 **What it does:**
 - Runs on Ubuntu, Windows, and macOS
@@ -20,7 +20,9 @@ This project uses GitHub Actions for continuous integration and automated releas
   - End-to-end tests (`npm run test:e2e`)
 
 **Requirements:**
-- All tests must pass before a PR can be merged
+- All tests must pass before a PR can be merged or a version can be released
+- Unit and e2e tests are reported to Orangebeard (project `listeners`, test set `desktop-reporter`); the summary is
+  shown in the job and in a comment on the pull request
 - Tests run in parallel on all three platforms
 
 ### 2. Release Workflow (`release.yml`)
