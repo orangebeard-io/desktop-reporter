@@ -7,6 +7,10 @@ export default defineConfig({
     environment: 'node',
     setupFiles: [],
     include: ['tests/**/*.test.ts'],
+    // Report to Orangebeard only where a token is configured (the pipelines)
+    reporters: process.env.ORANGEBEARD_TOKEN
+      ? ['default', '@orangebeard-io/vitest-orangebeard-reporter']
+      : ['default'],
   },
   resolve: {
     alias: {
